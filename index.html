@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CapMinds - Appointment Scheduling</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M4 14L14 4L24 14L14 24L4 14Z" fill="#E53935"/>
+          <path d="M8 14L14 8L20 14L14 20L8 14Z" fill="#FF5722"/>
+        </svg>
+        <span class="header-brand">CAPMINDS</span>
+      </div>
+      <button class="book-appointment-btn" id="bookAppointmentBtn">
+        <span class="plus-icon">+</span>
+        <span>Book Appointment</span>
+      </button>
+    </header>
+
+    <div class="app-body">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="11 17 6 12 11 7"></polyline>
+            <polyline points="18 17 13 12 18 7"></polyline>
+          </svg>
+        </button>
+        <nav class="sidebar-nav">
+          <button class="sidebar-item active" data-view="calendar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span class="sidebar-label">Calendar</span>
+          </button>
+          <button class="sidebar-item" data-view="dashboard">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span class="sidebar-label">Dashboard</span>
+          </button>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <div class="view" id="calendarView">
+          <div class="calendar-header">
+            <div class="calendar-nav">
+              <button class="nav-btn" id="prevMonth" aria-label="Previous month">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button class="date-display" id="dateDisplayBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span id="currentMonthYear">January 18,2023</span>
+                <input type="date" id="jumpDateInput" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;" />
+              </button>
+              <button class="nav-btn" id="nextMonth" aria-label="Next month">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+            <div class="calendar-actions">
+              <button class="today-btn" id="todayBtn">Today</button>
+              <select class="view-selector" id="viewModeSelect">
+                <option value="month">Month</option>
+                <option value="week">Week</option>
+              </select>
+            </div>
+          </div>
+          <div class="calendar-filters">
+            <div class="filter-input">
+              <svg class="filter-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" placeholder="Patient Search" id="calFilterPatient" />
+            </div>
+            <div class="filter-input">
+              <svg class="filter-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" placeholder="Doctor Search" id="calFilterDoctor" />
+            </div>
+          </div>
+          <div class="doctor-name" id="calendarDoctor">James Marry</div>
+          <div class="calendar-grid">
+            <div class="calendar-weekdays">
+              <div class="weekday">SUNDAY</div>
+              <div class="weekday">MONDAY</div>
+              <div class="weekday">TUESDAY</div>
+              <div class="weekday">WEDNESDAY</div>
+              <div class="weekday">THURSDAY</div>
+              <div class="weekday friday">FRIDAY</div>
+              <div class="weekday">SATURDAY</div>
+            </div>
+            <div class="calendar-days" id="calendarDays"></div>
+          </div>
+        </div>
+
+        <div class="view hidden" id="dashboardView">
+          <h1 class="dashboard-title">Practice Dashboard</h1>
+          <div class="dashboard-filters">
+            <div class="filter-input">
+              <svg class="filter-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" placeholder="Patient Search" id="filterPatient" />
+            </div>
+            <div class="filter-input">
+              <svg class="filter-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" placeholder="Doctor Search" id="filterDoctor" />
+            </div>
+            <div class="filter-date">
+              <svg class="filter-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <input type="date" id="filterDateFrom" />
+            </div>
+            <span class="date-separator">—</span>
+            <div class="filter-date">
+              <svg class="filter-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <input type="date" id="filterDateTo" />
+            </div>
+            <button class="update-btn" id="filterUpdateBtn">Update</button>
+          </div>
+          <div class="appointment-section">
+            <h2 class="section-title">Appointment Details</h2>
+            <div class="table-container">
+              <table class="appointments-table">
+                <thead>
+                  <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Hospital</th>
+                    <th>Specialty</th>
+                    <th>Select Date</th>
+                    <th>Select Time</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="appointmentTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Schedule Appointment</h2>
+        <button class="modal-close" id="modalClose" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <form class="modal-form" id="appointmentForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <div class="input-with-icon">
+              <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              <select name="patientName" id="formPatient" required>
+                <option value="">Patient Name</option>
+                <option value="Henry James">Henry James</option>
+                <option value="John Doe">John Doe</option>
+                <option value="Jane Smith">Jane Smith</option>
+                <option value="Robert Wilson">Robert Wilson</option>
+              </select>
+            </div>
+            <span class="error-msg" id="errPatient"></span>
+          </div>
+          <div class="form-group">
+            <div class="input-with-icon">
+              <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              <select name="doctorName" id="formDoctor" required>
+                <option value="">Doctor Name</option>
+                <option value="James Marry">James Marry</option>
+                <option value="Sarah Connor">Sarah Connor</option>
+                <option value="David Lee">David Lee</option>
+              </select>
+            </div>
+            <span class="error-msg" id="errDoctor"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <div class="input-with-icon">
+              <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <select name="hospitalName" id="formHospital" required>
+                <option value="">Hospital Name</option>
+                <option value="Salus Center (General Hospital)">Salus Center (General Hospital)</option>
+                <option value="Ultracare (General Hospital)">Ultracare (General Hospital)</option>
+                <option value="City Medical Center">City Medical Center</option>
+              </select>
+            </div>
+            <span class="error-msg" id="errHospital"></span>
+          </div>
+          <div class="form-group">
+            <div class="input-with-icon">
+              <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              <select name="specialty" id="formSpecialty" required>
+                <option value="">Specialty</option>
+                <option value="Dermatology">Dermatology</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="Neurology">Neurology</option>
+              </select>
+            </div>
+            <span class="error-msg" id="errSpecialty"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <div class="input-with-icon">
+              <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <input type="date" name="date" id="formDate" required />
+            </div>
+            <span class="error-msg" id="errDate"></span>
+          </div>
+          <div class="form-group">
+            <div class="input-with-icon">
+              <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <input type="time" name="time" id="formTime" required />
+            </div>
+            <span class="error-msg" id="errTime"></span>
+          </div>
+        </div>
+        <div class="form-group full-width">
+          <label class="form-label">Reason</label>
+          <textarea name="reason" id="formReason" rows="3"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" id="modalCancelBtn">Cancel</button>
+          <button type="submit" class="btn-save">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
